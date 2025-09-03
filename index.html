@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Básico Completo - Estilo Hacker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #000000, #0a0a0a, #000000);
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .glow {
+            text-shadow: 0 0 8px #00ff00, 0 0 15px #00ff00, 0 0 25px #00ff00;
+        }
+        .command {
+            font-weight: bold;
+            font-size: 0.85rem;
+            background-color: rgba(0, 255, 0, 0.05);
+            border: 1px solid #00ff00;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+            word-wrap: break-word;
+            white-space: pre-wrap; /* Para preservar saltos de línea si hay */
+        }
+        .command:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+            background-color: rgba(0, 255, 0, 0.1);
+        }
+        /* Estilos de sintaxis como VS Code */
+        .keyword {
+            color: #569CD6; /* Azul */
+            font-weight: bold;
+        }
+        .string {
+            color: #CE9178; /* Naranja */
+        }
+        .number {
+            color: #B5CEA8; /* Verde claro */
+        }
+        .comment {
+            color: #6A9955; /* Verde */
+            font-style: italic;
+        }
+        .table {
+            color: #9CDCFE; /* Azul claro */
+        }
+        .description {
+            font-size: 0.75rem;
+            margin-left: 1rem;
+            color: #bfffbf;
+        }
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            border-bottom: 2px solid #00ff00;
+            padding-bottom: 0.5rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #00ff00, transparent);
+        }
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .matrix-line {
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, #00ff00, transparent);
+            opacity: 0.5;
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall {
+            from {
+                top: -50px;
+                left: calc(50vw - 1px);
+            }
+            to {
+                top: 100vh;
+                left: calc(50vw - 1px);
+            }
+        }
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #00ff00;
+            animation: typewriter 3s steps(40, end), blink-caret 1s infinite;
+        }
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #00ff00; }
+        }
+        .terminal-icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            border: 1px solid #00ff00;
+            background-color: rgba(0, 255, 0, 0.05);
+            border-radius: 5px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="p-4 flex flex-col min-h-screen relative">
+    <!-- Matrix background animation -->
+    <div class="matrix-bg">
+        <div class="matrix-line"></div>
+        <div class="matrix-line" style="animation-delay: 1s;"></div>
+        <div class="matrix-line" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Header with terminal icon and typewriter effect -->
+    <div class="flex justify-center items-center mb-6">
+        <div class="terminal-icon flex justify-center items-center text-xs">>_</div>
+        <h1 id="hacker-title" class="typewriter text-center text-2xl glow">SQL Básico Completo - Estilo Hacker</h1>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 space-y-6">
+        <!-- Section 1: Consultas (DQL) -->
+        <div class="section bg-gray-900 bg-opacity-20 rounded-lg p-4">
+            <h2 class="section-title glow">> CONSULTAS (DQL) - CONSULTAR <</h2>
+            <div class="command"><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table">productos</span>;</div>
+            <div class="description">-- Muestra todos los registros de la tabla 'productos'.</div>
+            <div class="command"><span class="keyword">SELECT</span> nombre, precio <span class="keyword">FROM</span> <span class="table">productos</span>;</div>
+            <div class="description">-- Muestra solo columnas específicas (ej. nombre y precio).</div>
+            <div class="command"><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table">productos</span> <span class="keyword">WHERE</span> precio > <span class="number">100</span>;</div>
+            <div class="description">-- Consulta con condición: productos más caros de 100.</div>
+            <div class="command"><span class="keyword">SELECT</span> <span class="keyword">DISTINCT</span> categoria <span class="keyword">FROM</span> <span class="table">productos</span>;</div>
+            <div class="description">-- Consulta valores únicos de la columna 'categoria'.</div>
+            <div class="command"><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table">productos</span> <span class="keyword">LIMIT</span> <span class="number">5</span>;</div>
+            <div class="description">-- Limita resultados a los primeros 5 registros.</div>
+            <div class="command"><span class="keyword">SELECT</span> nombre <span class="keyword">FROM</span> <span class="table">productos</span> <span class="keyword">WHERE</span> nombre <span class="keyword">LIKE</span> <span class="string">'%teclado%'</span>;</div>
+            <div class="description">-- Busca registros que contengan 'teclado' en el nombre.</div>
+            <div class="command"><span class="keyword">SELECT</span> <span class="keyword">COUNT</span>(*) <span class="keyword">FROM</span> <span class="table">productos</span>;</div>
+            <div class="description">-- Cuenta el número total de registros.</div>
+            <div class="command"><span class="keyword">SELECT</span> <span class="keyword">AVG</span>(precio) <span class="keyword">FROM</span> <span class="table">productos</span>;</div>
+            <div class="description">-- Calcula el precio promedio de todos los productos.</div>
+            <div class="command"><span class="keyword">SELECT</span> <span class="keyword">SUM</span>(precio) <span class="keyword">FROM</span> <span class="table">productos</span> <span class="keyword">WHERE</span> categoria = <span class="string">'electronica'</span>;</div>
+            <div class="description">-- Suma los precios de productos en categoría 'electronica'.</div>
+            <div class="command"><span class="keyword">SELECT</span> <span class="keyword">MAX</span>(precio), <span class="keyword">MIN</span>(precio) <span class="keyword">FROM</span> <span class="table">productos</span>;</div>
+            <div class="description">-- Obtiene el precio máximo y mínimo.</div>
+        </div>
+
+        <!-- Section 2: Manipulación de Datos (DML) -->
+        <div class="section bg-gray-900 bg-opacity-20 rounded-lg p-4">
+            <h2 class="section-title glow">> MANIPULACIÓN DE DATOS (DML) <</h2>
+            <div class="command"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> <span class="table">productos</span> (nombre, precio) <span class="keyword">VALUES</span> (<span class="string">'Nuevo Producto'</span>, <span class="number">50</span>);</div>
+            <div class="description">-- Inserta un nuevo registro (agregar).</div>
+            <div class="command"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> <span class="table">productos</span> (nombre, precio) <span class="keyword">VALUES</span> (<span class="string">'Producto A'</span>, <span class="number">30</span>), (<span class="string">'Producto B'</span>, <span class="number">40</span>);</div>
+            <div class="description">-- Inserta múltiples registros a la vez.</div>
+            <div class="command"><span class="keyword">UPDATE</span> <span class="table">productos</span> <span class="keyword">SET</span> precio = <span class="number">60</span> <span class="keyword">WHERE</span> id = <span class="number">1</span>;</div>
+            <div class="description">-- Actualiza el precio del producto con ID 1.</div>
+            <div class="command"><span class="keyword">UPDATE</span> <span class="table">productos</span> <span class="keyword">SET</span> precio = precio * <span class="number">1.1</span> <span class="keyword">WHERE</span> categoria = <span class="string">'oferta'</span>;</div>
+            <div class="description">-- Actualiza precios aplicando un 10% de aumento a una categoría.</div>
+            <div class="command"><span class="keyword">DELETE</span> <span class="keyword">FROM</span> <span class="table">productos</span> <span class="keyword">WHERE</span> precio < <span class="number">10</span>;</div>
+            <div class="description">-- Elimina registros de productos baratos.</div>
+            <div class="command"><span class="keyword">DELETE</span> <span class="keyword">FROM</span> <span class="table">productos</span> <span class="keyword">WHERE</span> stock = <span class="number">0</span>;</div>
+            <div class="description">-- Elimina productos sin stock.</div>
+        </div>
+
+        <!-- Section 3: Definición de Datos (DDL) -->
+        <div class="section bg-gray-900 bg-opacity-20 rounded-lg p-4">
+            <h2 class="section-title glow">> DEFINICIÓN DE DATOS (DDL) <</h2>
+            <div class="command"><span class="keyword">CREATE</span> <span class="keyword">TABLE</span> <span class="table">productos</span> (id <span class="keyword">INT</span> <span class="keyword">PRIMARY</span> <span class="keyword">KEY</span>, nombre <span class="keyword">VARCHAR</span>(<span class="number">100</span>), precio <span class="keyword">DECIMAL</span>(<span class="number">5</span>,<span class="number">2</span>), stock <span class="keyword">INT</span>);</div>
+            <div class="description">-- Crea una nueva tabla con columnas definidas.</div>
+            <div class="command"><span class="keyword">CREATE</span> <span class="keyword">INDEX</span> idx_precio <span class="keyword">ON</span> <span class="table">productos</span> (precio);</div>
+            <div class="description">-- Crea un índice para acelerar consultas por precio.</div>
+            <div class="command"><span class="keyword">CREATE</span> <span class="keyword">VIEW</span> productos_baratos <span class="keyword">AS</span> <span class="keyword">SELECT</span> nombre, precio <span class="keyword">FROM</span> <span class="table">productos</span> <span class="keyword">WHERE</span> precio < <span class="number">50</span>;</div>
+            <div class="description">-- Crea una vista para productos baratos.</div>
+            <div class="command"><span class="keyword">ALTER</span> <span class="keyword">TABLE</span> <span class="table">productos</span> <span class="keyword">ADD</span> <span class="keyword">COLUMN</span> descripcion <span class="keyword">TEXT</span>;</div>
+            <div class="description">-- Agrega una nueva columna a la tabla.</div>
+            <div class="command"><span class="keyword">ALTER</span> <span class="keyword">TABLE</span> <span class="table">productos</span> <span class="keyword">DROP</span> <span class="keyword">COLUMN</span> descripcion;</div>
+            <div class="description">-- Elimina una columna de la tabla.</div>
+            <div class="command"><span class="keyword">DROP</span> <span class="keyword">TABLE</span> <span class="table">productos</span>;</div>
+            <div class="description">-- Elimina la tabla completamente.</div>
+            <div class="command"><span class="keyword">DROP</span> <span class="keyword">INDEX</span> idx_precio;</div>
+            <div class="description">-- Elimina un índice específico.</div>
+        </div>
+
+        <!-- Section 4: Extras Esenciales y Avanzados Básicos -->
+        <div class="section bg-gray-900 bg-opacity-20 rounded-lg p-4">
+            <h2 class="section-title glow">> EXTRAS ESENCIALES <</h2>
+            <div class="command"><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table">productos</span> <span class="keyword">ORDER</span> <span class="keyword">BY</span> precio <span class="keyword">DESC</span>;</div>
+            <div class="description">-- Ordena resultados por precio descendente.</div>
+            <div class="command"><span class="keyword">SELECT</span> p.nombre, c.nombre <span class="keyword">AS</span> categoria <span class="keyword">FROM</span> <span class="table">productos</span> p <span class="keyword">JOIN</span> <span class="table">categorias</span> c <span class="keyword">ON</span> p.id_categoria = c.id;</div>
+            <div class="description">-- Une tablas con JOIN para mostrar datos relacionados.</div>
+            <div class="command"><span class="keyword">SELECT</span> categoria, <span class="keyword">AVG</span>(precio) <span class="keyword">FROM</span> <span class="table">productos</span> <span class="keyword">GROUP</span> <span class="keyword">BY</span> categoria;</div>
+            <div class="description">-- Agrupa por categoría y calcula promedio de precios.</div>
+            <div class="command"><span class="keyword">SELECT</span> p.nombre <span class="keyword">FROM</span> <span class="table">productos</span> p <span class="keyword">WHERE</span> <span class="keyword">EXISTS</span> (<span class="keyword">SELECT</span> <span class="number">1</span> <span class="keyword">FROM</span> <span class="table">pedidos</span> pd <span class="keyword">WHERE</span> pd.id_producto = p.id);</div>
+            <div class="description">-- Consulta productos que tienen pedidos (usando subconsulta EXISTS).</div>
+            <div class="command"><span class="keyword">SELECT</span> nombre <span class="keyword">FROM</span> <span class="table">productos</span> <span class="keyword">UNION</span> <span class="keyword">SELECT</span> nombre <span class="keyword">FROM</span> <span class="table">servicios</span>;</div>
+            <div class="description">-- Une resultados de dos consultas sin duplicados.</div>
+            <div class="command"><span class="keyword">SELECT</span> <span class="keyword">CASE</span> <span class="keyword">WHEN</span> precio > <span class="number">100</span> <span class="keyword">THEN</span> <span class="string">'Caro'</span> <span class="keyword">ELSE</span> <span class="string">'Barato'</span> <span class="keyword">END</span> <span class="keyword">AS</span> clase <span class="keyword">FROM</span> <span class="table">productos</span>;</div>
+            <div class="description">-- Clasifica productos usando CASE en consultas.</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-6 text-sm glow bg-gray-900 bg-opacity-20 rounded-lg p-3">
+        <p>&gt; ¡Domina SQL: consultar, agregar, actualizar, eliminar y más con sintaxis destacada! &lt;</p>
+        <p>&gt; Creado para aprender rápido y visualmente en TikTok &lt;</p>
+    </div>
+
+    <script>
+        // Mantengo JS minimal para efectos ligeros
+    </script>
+</body>
+</html>
+</content>
+</create_file>
